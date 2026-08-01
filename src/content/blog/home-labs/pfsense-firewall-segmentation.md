@@ -1,6 +1,6 @@
 ---
 title: "pfSense in Practice: Routing, Firewalling, and Segment Enforcement"
-date: 2026-07-18
+date: 2026-08-1
 description: "How pfSense works as a stateful firewall and router, and how I designed firewall rules for my SOC homelab."
 category: home-labs
 tags: [SOC, pfSense, Networking, Firewall, ICS]
