@@ -1,6 +1,6 @@
 ---
 title: "ScadaBR in Practice"
-date: 2026-08-01
+date: 2026-08-03
 description: "What SCADA systems are, how ScadaBR provides an HMI for industrial monitoring, and its role in my SOC homelab."
 category: home-labs
 tags: [SOC, ScadaBR, SCADA, ICS, OT, HMI]
