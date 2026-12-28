@@ -1,125 +1,87 @@
 ---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import { ClientRouter } from 'astro:transitions';
-import siteData from '../data/site.json';
-import CommandPalette from '../components/CommandPalette.astro';
-import TopTicker from '../components/TopTicker.astro';
+import horizon from '../assets/horizon.svg?url';
+import { site, sections, getEntries, sectionOf } from '../site';
 
 interface Props {
+  /** Large heading at the top right. */
+  heading?: string;
   title?: string;
   description?: string;
-  ogImage?: string;
 }
 
-const base = import.meta.env.BASE_URL;
-const { title = siteData.title, description = siteData.description, ogImage } = Astro.props;
+const { heading, title = heading, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : site.name;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const entries = await getEntries();
+const menu = Object.entries(sections).map(([slug, { title }]) => ({
+  title,
+  href: `/${slug}/`,
+  count: entries.filter((entry) => sectionOf(entry) === slug).length,
+}));
+const here = (href: string) =>
+  path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'true' : undefined;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href={`${base}images/favicons/favicon.ico`} sizes="any" />
-    <link rel="icon" type="image/png" sizes="16x16" href={`${base}images/favicons/favicon-16x16.png`} />
-    <link rel="icon" type="image/png" sizes="32x32" href={`${base}images/favicons/favicon-32x32.png`} />
-    <link rel="icon" type="image/png" sizes="96x96" href={`${base}images/favicons/favicon-96x96.png`} />
-    <link rel="apple-touch-icon" sizes="180x180" href={`${base}images/favicons/apple-icon-180x180.png`} />
-    <link rel="manifest" href={`${base}manifest.json`} />
-    <meta name="generator" content={Astro.generator} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content={siteData.ogSiteName} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    {ogImage && <meta name="twitter:image" content={ogImage} />}
-    <meta name="theme-color" content="#f5efdc" />
-
-    <!-- Theme init (pre-paint): default = cream light, dark opt-in via localStorage. -->
-    <script is:inline>
-      (function () {
-        try {
-          if (localStorage.getItem('kru.theme') === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-          }
-        } catch (e) { /* privacy mode / quota — ignore */ }
-      })();
-    </script>
-
-    <!-- Fonts: Space Grotesk (display) + Inter (body) + JetBrains Mono (local) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    />
-    <link href={`${base}fonts/jetbrains-mono-local.css`} rel="stylesheet" />
-
-    <title>{title}</title>
-
-    <ClientRouter />
-
-    <!-- Pause animations when the tab is hidden -->
-    <script is:inline>
-      document.addEventListener('visibilitychange', function () {
-        document.body.classList.toggle('page-hidden', document.hidden);
-      });
-    </script>
-    <!-- Global reveal observer (panels assemble on enter; survives View Transitions) -->
-    <script>
-      function wireReveal() {
-        document.querySelectorAll('.reveal').forEach((el) => {
-          if (el.classList.contains('visible')) return;
-          const io = new IntersectionObserver(
-            ([entry]) => {
-              if (entry.isIntersecting) {
-                el.classList.add('visible');
-                io.disconnect();
-              }
-            },
-            { threshold: 0.04, rootMargin: '0px 0px -40px 0px' }
-          );
-          io.observe(el);
-        });
-      }
-      wireReveal();
-      document.addEventListener('astro:page-load', wireReveal);
-    </script>
-    <!-- Sound system: lazy AudioContext, off by default, persisted via localStorage -->
-    <script>
-      import {
-        wireSoundsForCurrentPage,
-        wireToggleButton,
-        setupGlobalSoundListeners,
-        maybePlayDroneIntro,
-      } from '../lib/sounds';
-
-      function wireSoundsAndToggle() {
-        wireSoundsForCurrentPage();
-        const btn = document.getElementById('sound-toggle');
-        if (btn) wireToggleButton(btn);
-      }
-
-      setupGlobalSoundListeners();
-      wireSoundsAndToggle();
-      document.addEventListener('astro:page-load', wireSoundsAndToggle);
-
-      // Attempt the dystopian drone on the user's first ever visit.
-      // Will silently defer until first user gesture if the AudioContext is suspended.
-      maybePlayDroneIntro();
-    </script>
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
   </head>
   <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    <CommandPalette />
-    <TopTicker />
-    <slot />
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="masthead">
+      <a class="name" href="/">Kristian<br />Uremovic</a>
+      {heading && <h1 class="heading">{heading}</h1>}
+    </header>
+
+    <div class="frame">
+      <aside class="side">
+        <slot name="side" />
+        <nav aria-label="Sections">
+          <h2 class="rule">Index</h2>
+          <ul class="menu">
+            <li><a href="/" aria-current={here('/')}>Everything</a><span>{entries.length}</span></li>
+            {menu.map(({ title, href, count }) => (
+              <li><a href={href} aria-current={here(href)}>{title}</a><span>{count}</span></li>
+            ))}
+            <li><a href="/about/" aria-current={here('/about/')}>About</a></li>
+          </ul>
+        </nav>
+        <slot name="side-end" />
+      </aside>
+
+      <main id="content"><slot /></main>
+    </div>
+
+    <footer class="foot">
+      <div class="foot-text">
+        <p>{site.name}<br />West Lafayette, Indiana</p>
+        <div class="foot-links">
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.github}>GitHub</a></li>
+          <li><a href={site.linkedin}>LinkedIn</a></li>
+        </ul>
+        <ul>
+          <li><a href={site.cv}>CV (PDF)</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+        </div>
+      </div>
+      <img src={horizon} alt="" width="2400" height="440" loading="lazy" />
+    </footer>
   </body>
 </html>
-<style is:global>
-  body.page-hidden * { animation-play-state: paused !important; }
-</style>

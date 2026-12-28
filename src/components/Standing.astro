@@ -1,0 +1,19 @@
+---
+import { urlOf, type Entry } from '../site';
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="standing">
+  {entries.map((entry) => (
+    <li>
+      <h3><a href={urlOf(entry)}>{entry.data.title}</a></h3>
+      <p class="label">{entry.data.status}</p>
+      <p>{entry.data.description}</p>
+    </li>
+  ))}
+</ul>

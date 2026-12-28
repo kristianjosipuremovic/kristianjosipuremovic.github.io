@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EntryList from '../../components/EntryList.astro';
+import Standing from '../../components/Standing.astro';
+import { sections, getEntries, isActive, type Section } from '../../site';
+
+export const getStaticPaths = () => Object.keys(sections).map((section) => ({ params: { section } }));
+
+const section = Astro.params.section as Section;
+const { title, description } = sections[section];
+const entries = await getEntries(section);
+const standing = entries.filter(isActive);
+const dated = entries.filter((entry) => !isActive(entry));
+---
+
+<Layout heading={title} description={description}>
+  <p class="lede">{description}</p>
+
+  {entries.length === 0 && <p>Nothing here yet.</p>}
+
+  {standing.length > 0 && <><h2 class="rule">Current work</h2><Standing entries={standing} /></>}
+  {dated.length > 0 && <><h2 class="rule">Entries</h2><EntryList entries={dated} /></>}
+</Layout>

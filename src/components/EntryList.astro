@@ -1,0 +1,28 @@
+---
+import { sections, sectionOf, urlOf, day, type Entry } from '../site';
+
+interface Props {
+  entries: Entry[];
+  /** Name each entry's section. Only useful where sections are mixed. */
+  showSection?: boolean;
+}
+
+const { entries, showSection = false } = Astro.props;
+---
+
+<ol class="list">
+  {entries.map((entry) => (
+    <li>
+      <time datetime={day(entry.data.date)}>{day(entry.data.date)}</time>
+      <div>
+        <h3>
+          <a href={urlOf(entry)}>{entry.data.title}</a>
+          {entry.data.status && <span class="label">{entry.data.status}</span>}
+          {entry.data.draft && <span class="label">Draft</span>}
+        </h3>
+        {entry.data.description && <p>{entry.data.description}</p>}
+      </div>
+      {showSection && <span class="label">{sections[sectionOf(entry)].title}</span>}
+    </li>
+  ))}
+</ol>

@@ -1,718 +1,166 @@
-@import "tailwindcss";
-
-/* ─────────────────────────────────────────────────────────────
-   FUTURIST-CONSTRUCTIVIST MODERNISM
-   Design system tokens. Graphite canvas, silver chrome panels,
-   monumental typography, machined kinetics.
-   ───────────────────────────────────────────────────────────── */
-
-@theme {
-  --color-accent: rgb(244, 244, 245);
-  --color-highlight: rgb(200, 200, 204);
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+:root {
+  --paper: #f6f7f1;
+  --ink: #141413;
+  --soft: #62635d;
+  --line: #cfd0c8;
+  --blue: #123a8c;
+  --sans: 'Archivo Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --gap: clamp(1.25rem, 2.5vw, 2.25rem);
 }
 
-@layer base {
-  /* ─────────────────────────────────────────────────────────────
-     PALETTE — cream/ivory (light) is DEFAULT; graphite (dark) is
-     opt-in via [data-theme="dark"] on the <html> element. The
-     init script in Layout.astro reads localStorage before paint.
-     ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+.menu, .list, .standing, .contents ol, .foot ul { padding: 0; list-style: none; }
 
-  :root {
-    color-scheme: light;
+html { background: var(--paper); scroll-padding-top: 1.5rem; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+::selection { background: var(--blue); color: var(--paper); }
 
-    /* ── Canvas — warm cream, eggshell, ivory ── */
-    --bg:               #f5efdc;   /* base cream */
-    --bg-deep:          #ede6cd;   /* deeper cream */
-    --bg-elev-1:        #fbf7ea;   /* raised (chrome bg base) */
-    --bg-elev-2:        #ede6cd;
-    --bg-nav:           rgba(245, 239, 220, 0.75);
-    --bg-overlay:       rgba(237, 230, 205, 0.92);
+.hidden, .skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.skip:focus { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.5rem; background: var(--paper); }
 
-    /* ── Hierarchy of Ink (warm dark) ── */
-    --text:        #1a1512;   /* headings — near-black, warm */
-    --text-body:   #3a342c;   /* body */
-    --text-muted:  #3a342c;
-    --text-dim:    #6b6156;   /* muted */
-    --text-dimmer: #9c9385;   /* dim */
+/* Small mono type: dates, labels, counts */
+time, .label, .menu span { font: 400 0.75rem/1.5 var(--mono); color: var(--soft); }
+.label { text-transform: uppercase; }
 
-    /* ── Hairlines (warm dark on cream) ── */
-    --line:        rgba(30, 22, 14, 0.10);
-    --line-strong: rgba(30, 22, 14, 0.22);
-    --line-bright: rgba(30, 22, 14, 0.42);
-
-    /* ── The single accent (unchanged in both themes) ── */
-    --red:         #CC0000;
-
-    /* ── Ambient "ink" — flips with the theme so ghost, ticker,
-       and similar barely-there overlays work in both modes.  ── */
-    --ink-04:  rgba(30, 22, 14, 0.04);
-    --ink-06:  rgba(30, 22, 14, 0.06);
-    --ink-09:  rgba(30, 22, 14, 0.09);
-    --ink-14:  rgba(30, 22, 14, 0.14);
-    --ink-25:  rgba(30, 22, 14, 0.25);
-    --ink-50:  rgba(30, 22, 14, 0.5);
-    --ink-72:  rgba(30, 22, 14, 0.72);
-
-    /* ── Top ticker (dim ink + subtle warm glow) ── */
-    --ticker-bg:     rgba(30, 22, 14, 0.06);
-    --ticker-border: rgba(30, 22, 14, 0.08);
-    --ticker-color:  rgba(30, 22, 14, 0.65);
-    --ticker-shadow: 0 0 6px rgba(30, 22, 14, 0.18);
-
-    /* ── Chrome panel — polished ivory tile on cream.
-       Same white-overlay technique brightens the surface, then
-       inset shadows give a warm raised feel. */
-    --chrome-bg:
-      linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.70) 0%,
-        rgba(255, 255, 255, 0.26) 26%,
-        rgba(255, 255, 255, 0.12) 52%,
-        rgba(255, 255, 255, 0.28) 78%,
-        rgba(255, 255, 255, 0.68) 100%
-      );
-    --chrome-bg-hover:
-      linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.85) 0%,
-        rgba(255, 255, 255, 0.38) 26%,
-        rgba(255, 255, 255, 0.20) 52%,
-        rgba(255, 255, 255, 0.40) 78%,
-        rgba(255, 255, 255, 0.82) 100%
-      );
-    --chrome-inset:
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      inset 0 -1px 0 rgba(30, 22, 14, 0.14),
-      inset 1px 0 0 rgba(255, 255, 255, 0.45),
-      inset -1px 0 0 rgba(30, 22, 14, 0.08);
-    --chrome-inset-hover:
-      inset 0 1px 0 rgba(255, 255, 255, 1),
-      inset 0 -1px 0 rgba(30, 22, 14, 0.14),
-      inset 1px 0 0 rgba(255, 255, 255, 0.55),
-      inset -1px 0 0 rgba(30, 22, 14, 0.08);
-    --chrome-edge-light: rgba(255, 255, 255, 0.85);
-
-    /* ── Selection / scrollbar (warm) ── */
-    --scrollbar-track:       #ede5cd;
-    --scrollbar-thumb:       #c9bfa8;
-    --scrollbar-thumb-hover: #8c8472;
-    --selection-bg:          rgba(30, 22, 14, 0.16);
-
-    /* ── Motion ── */
-    --ease-shutter:      cubic-bezier(0.2, 0.8, 0.2, 1);
-    --ease-out-precise:  cubic-bezier(0.16, 1, 0.3, 1);
-
-    /* ── Typography ── */
-    --font-display: "Space Grotesk", "Archivo", system-ui, sans-serif;
-    --font-body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    --font-mono:    "JetBrains Mono", ui-monospace, "Courier New", monospace;
-
-    /* ── Fixed-bar heights ── */
-    --nav-h:    44px;
-    --ticker-h: 24px;
-  }
-
-  /* ── DARK MODE (opt-in) ─────────────────────────────────── */
-  [data-theme="dark"] {
-    color-scheme: dark;
-
-    --bg:               #0c0c0e;
-    --bg-deep:          #08080a;
-    --bg-elev-1:        #111114;
-    --bg-elev-2:        #16161a;
-    --bg-nav:           rgba(12, 12, 14, 0.72);
-    --bg-overlay:       rgba(8, 8, 10, 0.92);
-
-    --text:        #f4f4f5;
-    --text-body:   #c8c8cc;
-    --text-muted:  #c8c8cc;
-    --text-dim:    #8a8a90;
-    --text-dimmer: #5a5a60;
-
-    --line:        rgba(244, 244, 245, 0.08);
-    --line-strong: rgba(244, 244, 245, 0.14);
-    --line-bright: rgba(244, 244, 245, 0.28);
-
-    --ink-04:  rgba(255, 255, 255, 0.04);
-    --ink-06:  rgba(255, 255, 255, 0.06);
-    --ink-09:  rgba(255, 255, 255, 0.09);
-    --ink-14:  rgba(255, 255, 255, 0.14);
-    --ink-25:  rgba(255, 255, 255, 0.25);
-    --ink-50:  rgba(255, 255, 255, 0.5);
-    --ink-72:  rgba(255, 255, 255, 0.72);
-
-    --ticker-bg:     rgba(0, 0, 0, 0.6);
-    --ticker-border: rgba(255, 255, 255, 0.06);
-    --ticker-color:  rgba(255, 255, 255, 0.72);
-    --ticker-shadow: 0 0 6px rgba(255, 255, 255, 0.5), 0 0 18px rgba(220, 220, 255, 0.2);
-
-    --chrome-bg:
-      linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.14)  0%,
-        rgba(255, 255, 255, 0.065) 26%,
-        rgba(255, 255, 255, 0.028) 52%,
-        rgba(255, 255, 255, 0.07)  78%,
-        rgba(255, 255, 255, 0.16)  100%
-      );
-    --chrome-bg-hover:
-      linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.22)  0%,
-        rgba(255, 255, 255, 0.10)  26%,
-        rgba(255, 255, 255, 0.045) 52%,
-        rgba(255, 255, 255, 0.11)  78%,
-        rgba(255, 255, 255, 0.24)  100%
-      );
-    --chrome-inset:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
-      inset 1px 0 0 rgba(255, 255, 255, 0.05),
-      inset -1px 0 0 rgba(0, 0, 0, 0.25);
-    --chrome-inset-hover:
-      inset 0 1px 0 rgba(255, 255, 255, 0.32),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
-      inset 1px 0 0 rgba(255, 255, 255, 0.08),
-      inset -1px 0 0 rgba(0, 0, 0, 0.25);
-    --chrome-edge-light: rgba(255, 255, 255, 0.28);
-
-    --scrollbar-track:       #0c0c0e;
-    --scrollbar-thumb:       #2a2a2e;
-    --scrollbar-thumb-hover: #4a4a4e;
-    --selection-bg:          rgba(244, 244, 245, 0.18);
-  }
-
-  @media (max-width: 767px) {
-    :root { --nav-h: 54px; /* mobile burger pushes the inner taller */ }
-  }
-
-  ::selection {
-    background: var(--selection-bg);
-    color: var(--text);
-  }
-
-  /* Smooth theme transition */
-  html, body {
-    transition: background-color 0.25s var(--ease-shutter), color 0.25s var(--ease-shutter);
-  }
-
-  /* Theme toggle icon swap — moon shown in light mode, sun in dark.
-     Lives here (not in Header.astro's scoped block) because the ancestor
-     [data-theme] selector must not be scoped by Astro. */
-  .theme-toggle .ico-sun,
-  .theme-toggle .ico-moon { display: none; }
-  .theme-toggle .ico-moon { display: inline-block; }
-  [data-theme="dark"] .theme-toggle .ico-moon { display: none; }
-  [data-theme="dark"] .theme-toggle .ico-sun  { display: inline-block; }
-
-  html {
-    background-color: var(--bg);
-  }
-
-  body {
-    font-family: var(--font-body);
-    background-color: var(--bg);
-    color: var(--text-body);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    /* Make room for the fixed top ticker. Existing page padding-top
-       still covers the nav itself. Reduced-motion removes the ticker
-       AND this offset so layout returns to baseline. */
-    padding-top: var(--ticker-h);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    body { padding-top: 0; }
-  }
-
-  code, pre, kbd, samp {
-    font-family: var(--font-mono);
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    color: var(--text);
-    text-wrap: balance;
-    font-family: var(--font-display);
-    font-weight: 600;
-  }
-
-  /* Default underlined link treatment: white with a hairline silver underline */
-  .link-silver {
-    color: var(--text);
-    text-decoration: none;
-    background-image: linear-gradient(currentColor, currentColor);
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 100% 1px;
-    transition: background-size 0.2s var(--ease-shutter), color 0.2s ease;
-  }
-  .link-silver:hover { color: #ffffff; background-size: 100% 1.5px; }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
-  .skip-link {
-    position: absolute;
-    top: -100%;
-    left: 1rem;
-    z-index: 9999;
-    padding: 0.5rem 1rem;
-    background: var(--text);
-    color: var(--bg);
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: top 0.15s ease;
-  }
-  .skip-link:focus-visible { top: 0; }
-
-  button, [role="button"], a { touch-action: manipulation; }
-
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
-  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); }
-  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+/* A heading sitting on a full-width line. The site's only structural ornament. */
+.rule {
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-@layer utilities {
-
-  /* ─────────────────────────────────────────────
-     THE CHROME PANEL — Maxim I, IV, XIV
-     Master surface treatment. Use everywhere.
-     Chamfered top-right corner (machined).
-     ───────────────────────────────────────────── */
-  .panel-chrome {
-    position: relative;
-    background: var(--bg-elev-1);
-    background-image: var(--chrome-bg);
-    border: 1px solid var(--line-strong);
-    box-shadow: var(--chrome-inset);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    backdrop-filter: blur(12px) saturate(140%);
-    /* Machined chamfer on top-right */
-    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-    transition:
-      transform 0.32s var(--ease-shutter),
-      border-color 0.32s var(--ease-shutter),
-      background-image 0.32s var(--ease-shutter),
-      box-shadow 0.32s var(--ease-shutter);
-  }
-  /* Brushed silver sheen — diagonal highlight sweep, top-left */
-  .panel-chrome::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.05) 22%,
-        transparent 46%,
-        transparent 72%,
-        rgba(255, 255, 255, 0.04) 90%,
-        rgba(255, 255, 255, 0.12) 100%
-      );
-    opacity: 0.85;
-    mix-blend-mode: screen;
-    transition: opacity 0.32s var(--ease-shutter), transform 0.4s var(--ease-shutter);
-  }
-  /* Subtle inner glow at the rim — adds the "machined" feel */
-  .panel-chrome::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse 120% 80% at 50% -10%,
-      rgba(255, 255, 255, 0.08) 0%,
-      transparent 60%
-    );
-    opacity: 0.7;
-    transition: opacity 0.32s var(--ease-shutter);
-  }
-  .panel-chrome:hover {
-    background-image: var(--chrome-bg-hover);
-    border-color: var(--line-bright);
-    box-shadow: var(--chrome-inset-hover);
-    /* Diagonal lift — Maxim IV */
-    transform: translate(-1px, -2px);
-  }
-  .panel-chrome:hover::before {
-    opacity: 1;
-    /* Sheen drifts slightly on hover */
-    transform: translate(2px, -2px);
-  }
-  .panel-chrome:hover::after { opacity: 1; }
-  /* Panel content sits above the chrome sheen pseudo-elements */
-  .panel-chrome > * { position: relative; z-index: 1; }
-
-  /* Larger chamfer variant for hero/feature panels */
-  .panel-chrome.panel-feature {
-    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
-  }
-
-  /* Anchor styled as panel: kill default styling */
-  a.panel-chrome { display: block; color: inherit; text-decoration: none; }
-
-  /* ─────────────────────────────────────────────
-     MONUMENTAL TYPOGRAPHY — Maxim V
-     ───────────────────────────────────────────── */
-  .display {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 0.95;
-    color: var(--text);
-  }
-  .display-mono {
-    font-family: var(--font-display);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    line-height: 0.95;
-    color: var(--text);
-  }
-
-  /* Museum-placard header: small, uppercase, wide-tracked */
-  .eyebrow {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 0.68rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: var(--text-dim);
-  }
-
-  /* Section heading common pattern: numeric + label */
-  .sec-head {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 2.25rem;
-  }
-  /* Red Element 3 — Section numbers.
-     Stamped Soviet red numerals on a thin hairline box. */
-  .sec-numeral {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--red);
-    padding: 0.18rem 0.4rem;
-    border: 1px solid var(--line);
-    line-height: 1;
-  }
-  .sec-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text);
-    line-height: 1.05;
-  }
-  .sec-sub {
-    font-size: 0.85rem;
-    color: var(--text-dim);
-    margin-top: 0.4rem;
-    max-width: 56ch;
-  }
-
-  /* ─────────────────────────────────────────────
-     DRAFTED HAIRLINE — Maxim VI
-     A line that draws itself in on reveal.
-     ───────────────────────────────────────────── */
-  .draft-line {
-    position: relative;
-    height: 1px;
-    background: var(--line);
-    overflow: hidden;
-  }
-  .draft-line::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--line-bright);
-    transform-origin: 0 50%;
-    transform: scaleX(0);
-    transition: transform 0.9s var(--ease-out-precise);
-  }
-  .draft-line.visible::after { transform: scaleX(1); }
-
-  /* ─────────────────────────────────────────────
-     PANEL ASSEMBLE — Maxim VI / XV
-     Panels slide in 10px on reveal.
-     ───────────────────────────────────────────── */
-  @media (scripting: enabled) {
-    .reveal {
-      opacity: 0;
-      transform: translate(0, 10px);
-      transition:
-        opacity 0.6s var(--ease-shutter),
-        transform 0.6s var(--ease-shutter);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal,
-      .draft-line::after {
-        transition: none !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
-  }
-
-  /* ─────────────────────────────────────────────
-     LINKS — Maxim XIV
-     ───────────────────────────────────────────── */
-  .link-bright {
-    color: var(--text);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line-strong);
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-  .link-bright:hover {
-    color: #ffffff;
-    border-bottom-color: var(--line-bright);
-  }
-
-  /* ─────────────────────────────────────────────
-     BUTTONS
-     ───────────────────────────────────────────── */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.7rem 1.5rem;
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--bg);
-    background: var(--text);
-    border: 1px solid var(--text);
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-      background 0.25s var(--ease-shutter),
-      color 0.25s var(--ease-shutter),
-      transform 0.25s var(--ease-shutter);
-    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-  }
-  .btn-primary:hover { transform: translate(-1px, -1px); }
-  .btn-primary:focus-visible {
-    outline: 1px solid var(--text);
-    outline-offset: 4px;
-  }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.7rem 1.5rem;
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--text);
-    background: transparent;
-    border: 1px solid var(--line-strong);
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-      background 0.25s var(--ease-shutter),
-      border-color 0.25s var(--ease-shutter),
-      transform 0.25s var(--ease-shutter);
-    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-  }
-  .btn-secondary:hover {
-    border-color: var(--line-bright);
-    background: rgba(244, 244, 245, 0.04);
-    transform: translate(-1px, -1px);
-  }
-  .btn-secondary:focus-visible {
-    outline: 1px solid var(--text);
-    outline-offset: 4px;
-  }
-
-  /* ─────────────────────────────────────────────
-     STATUS LABEL — Maxim XII
-     Uppercase wide-tracked text, no color.
-     ───────────────────────────────────────────── */
-  .status-label {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 0.62rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: var(--text-dim);
-    padding: 0.25rem 0.55rem;
-    border: 1px solid var(--line-strong);
-    line-height: 1;
-  }
-  .status-label.is-active {
-    color: var(--text);
-    border-color: var(--line-bright);
-  }
-
-  /* ─────────────────────────────────────────────
-     TABLE — typographic, hairline borders
-     ───────────────────────────────────────────── */
-  .hair-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.875rem;
-  }
-  .hair-table th,
-  .hair-table td {
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-    vertical-align: top;
-  }
-  .hair-table th {
-    font-family: var(--font-display);
-    font-size: 0.68rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--text-dim);
-    padding-right: 1.5rem;
-    white-space: nowrap;
-    width: 30%;
-  }
-  .hair-table td { color: var(--text-body); }
-  .hair-table tr:last-child th,
-  .hair-table tr:last-child td { border-bottom: none; }
-
-  /* ─────────────────────────────────────────────
-     Container & breadcrumb
-     ───────────────────────────────────────────── */
-  .container-page {
-    width: 100%;
-    max-width: 80rem;
-    margin: 0 auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-  }
-  @media (min-width: 768px) {
-    .container-page { padding-left: 2rem; padding-right: 2rem; }
-  }
-
-  .crumb {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-dim);
-    letter-spacing: 0.04em;
-    margin-bottom: 1.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-  }
-  .crumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s ease; }
-  .crumb a:hover { color: var(--text); }
-  .crumb .cur { color: var(--text); }
-  /* Red Element 4 — Breadcrumb structural punctuation.
-     The leading tilde and every separator slash are Soviet red. */
-  .crumb > a:first-child { color: var(--red); }
-  .crumb > a:first-child:hover { color: var(--red); opacity: 0.8; }
-  .crumb .sep { color: var(--red); }
+/* Page frame */
+.masthead, .frame, .foot-text { max-width: 84rem; margin-inline: auto; padding-inline: var(--gap); }
+.masthead {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap);
+  min-height: 9.5rem;
+  padding-block: var(--gap) 2rem;
 }
+.name { font-size: 1.375rem; font-weight: 700; line-height: 1.05; text-decoration: none; }
+.heading {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 800; font-stretch: 62%; line-height: 0.95;
+  text-transform: uppercase; text-align: right;
+}
+.frame {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); gap: var(--gap);
+  padding-bottom: 7rem;
+}
+main > .rule:not(:first-child) { margin-top: 3.5rem; }
+main > .hidden + .rule { margin-top: 0; }
 
-/* ─────────────────────────────────────────────
-   VIEW TRANSITIONS — Maxim XV
-   Fade through dark, 180ms.
-   ───────────────────────────────────────────── */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 180ms;
-  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-::view-transition-old(root) {
-  animation-name: vt-fade-out;
-}
-::view-transition-new(root) {
-  animation-name: vt-fade-in;
-}
-@keyframes vt-fade-out {
-  to { opacity: 0; }
-}
-@keyframes vt-fade-in {
-  from { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 1ms;
-  }
-}
+/* Sidebar */
+.side { display: grid; gap: 2.5rem; align-content: start; }
+.intro p { padding-top: 0.9rem; }
+.menu { padding-top: 0.75rem; }
+.menu li { display: flex; justify-content: space-between; align-items: baseline; }
+.menu a { padding-block: 0.15rem; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.menu [aria-current] { font-weight: 700; }
+.contents ol { padding-top: 0.75rem; font-size: 0.875rem; line-height: 1.4; }
+.contents li + li { margin-top: 0.5rem; }
+.contents a { color: var(--soft); text-decoration: none; }
+.contents a:hover { color: var(--blue); text-decoration: underline; }
 
-/* ─────────────────────────────────────────────
-   CODE BLOCK COPY BUTTON
-   ───────────────────────────────────────────── */
-.code-block-copy {
-  position: absolute;
-  top: 0.55rem;
-  right: 0.6rem;
-  background: rgba(244, 244, 245, 0.06);
-  border: 1px solid var(--line-strong);
-  color: var(--text-dim);
-  padding: 0.22rem 0.55rem;
-  font-family: var(--font-display);
-  font-size: 0.6rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-pre:hover .code-block-copy,
-.code-block-copy:focus-visible { opacity: 1; }
-.code-block-copy:hover { color: var(--text); border-color: var(--line-bright); }
+.lede { max-width: 38rem; font-size: 1.25rem; line-height: 1.4; }
 
-/* ─────────────────────────────────────────────
-   PRINT (resume)
-   ───────────────────────────────────────────── */
-.print-only { display: none; }
-@page { size: letter; margin: 0.55in 0.6in; }
-@media print {
-  .web-only { display: none !important; }
-  .print-only { display: block !important; }
-  body { background: #ffffff !important; color: #111114 !important; }
-  * {
-    animation: none !important;
-    transition: none !important;
-    box-shadow: none !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
+/* Current work */
+.standing {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 2.25rem var(--gap); padding-top: 1rem;
 }
+.standing h3 { font-size: 1.0625rem; line-height: 1.3; text-wrap: balance; }
+.standing .label { margin-block: 0.35rem 0.7rem; }
+.standing p:last-child { font-size: 0.9375rem; }
+.standing a, .list a { text-decoration: none; }
+.standing a:hover, .list a:hover { text-decoration: underline; }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Dated entries */
+.list li {
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: var(--gap); align-items: baseline;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.list h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+.list h3 .label { margin-left: 0.6rem; }
+.list p { max-width: 40rem; margin-top: 0.2rem; color: var(--soft); font-size: 0.9375rem; }
+
+.facts { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.6rem var(--gap); padding-top: 1rem; }
+.facts dt { color: var(--soft); }
+
+/* Entry page */
+.entry { max-width: 44rem; }
+.entry > header { margin-bottom: 2.75rem; }
+.entry h1 {
+  margin-block: 0.75rem 1rem;
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.entry header .lede + p { margin-top: 1rem; }
+.entry .label { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.tags { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+/* Markdown */
+.prose { max-width: 44rem; font-size: 1.0625rem; line-height: 1.65; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.15em; }
+.prose h2 { margin-top: 2.5em; font-size: 1.375rem; line-height: 1.25; }
+.prose h3 { margin-top: 2em; font-size: 1.0625rem; line-height: 1.3; }
+.prose :is(h2, h3) + * { margin-top: 0.7em; }
+.prose > :first-child { margin-top: 0; }
+.prose :is(ul, ol) { padding-left: 1.3em; }
+.prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--soft); }
+.prose hr { display: none; }
+.prose img { max-width: 100%; height: auto; }
+.prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 2px solid var(--ink); }
+.prose code { font: 0.875em var(--mono); }
+.prose pre {
+  padding: 1rem 0; overflow-x: auto;
+  border-block: 1px solid var(--line);
+  background: none !important;
+  font-size: 0.9375rem; line-height: 1.55;
+}
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
+.prose :is(th, td) { padding: 0.55rem 1.25rem 0.55rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose th { border-bottom: 2px solid var(--ink); }
+
+/* Footer */
+.foot { background: var(--blue); color: var(--paper); overflow: hidden; }
+.foot-text {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); gap: var(--gap);
+  padding-block: 3rem 0;
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 5rem; }
+.foot a { display: inline-block; padding-block: 0.1rem; text-decoration: none; }
+.foot a:hover { color: inherit; text-decoration: underline; }
+.foot :focus-visible { outline-color: var(--paper); }
+.foot img { display: block; width: 100%; height: clamp(15rem, 18.4vw, 28rem); object-fit: cover; object-position: right bottom; }
+
+@media (max-width: 50rem) {
+  .masthead { min-height: 0; }
+  .frame { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; padding-bottom: 5rem; }
+  .side { gap: 2rem; }
+  .menu { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .menu a { padding-block: 0.45rem; }
+  .menu span, .contents { display: none; }
+  .list li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; }
+  .list li > div { grid-column: 1 / -1; grid-row: 2; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .facts dd { margin-bottom: 0.9rem; }
+  .foot-text { grid-template-columns: minmax(0, 1fr); }
+  .foot-links { column-gap: 2.5rem; }
 }

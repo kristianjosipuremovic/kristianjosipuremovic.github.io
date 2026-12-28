@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { sections, sectionOf, getEntries, day } from '../../site';
+
+export async function getStaticPaths() {
+  return (await getEntries()).map((entry) => {
+    const [section, slug] = entry.id.split('/');
+    return { params: { section, slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { title, date, description, tags, status, link } = entry.data;
+const { Content, headings } = await render(entry);
+const contents = headings.filter((heading) => heading.depth === 2);
+const section = sectionOf(entry);
+---
+
+<Layout title={title} description={description}>
+  {contents.length > 1 && (
+    <nav slot="side-end" class="contents" aria-label="On this page">
+      <h2 class="rule">On this page</h2>
+      <ol>
+        {contents.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+      </ol>
+    </nav>
+  )}
+
+  <article class="entry">
+    <header>
+      <p class="label">
+        <a href={`/${section}/`}>{sections[section].title}</a>
+        <time datetime={day(date)}>{status && 'Updated '}{day(date)}</time>
+        {status && <span>{status}</span>}
+      </p>
+      <h1>{title}</h1>
+      {description && <p class="lede">{description}</p>}
+      {link && <p><a href={link}>{link.replace('https://', '')}</a></p>}
+    </header>
+    <div class="prose"><Content /></div>
+    {tags.length > 0 && <p class="label tags">{tags.map((tag) => <span>{tag}</span>)}</p>}
+  </article>
+</Layout>

@@ -1,123 +1,44 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import personalData from '../data/personal.json';
-import skillsData from '../data/skills.json';
+import { site } from '../site';
 ---
 
-<Layout title="About — Kristian Uremovic" description={personalData.bio}>
-  <div class="web-only">
-    <Header />
-    <main id="main-content" class="page about-page">
-      <div class="container-page">
-
-        <nav class="crumb" aria-label="Breadcrumb">
-          <a href="/">~</a>
-          <span class="sep">/</span>
-          <span class="cur">about</span>
-        </nav>
-
-        <div class="sec-head reveal">
-          <span class="sec-numeral">01</span>
-          <h1 class="sec-title">Background</h1>
-        </div>
-
-        <p class="lead reveal">{personalData.aboutLong}</p>
-
-        <div class="meta-block reveal">
-          <table class="hair-table">
-            <tbody>
-              <tr>
-                <th>Education</th>
-                <td>{personalData.education}</td>
-              </tr>
-              <tr>
-                <th>Location</th>
-                <td>{personalData.location}</td>
-              </tr>
-              <tr>
-                <th>Email</th>
-                <td><a href={`mailto:${personalData.email}`} class="link-bright">{personalData.email}</a></td>
-              </tr>
-              <tr>
-                <th>GitHub</th>
-                <td><a href={personalData.github} target="_blank" rel="noopener noreferrer" class="link-bright">{personalData.github.replace('https://', '')}</a></td>
-              </tr>
-              <tr>
-                <th>LinkedIn</th>
-                <td><a href={personalData.linkedin} target="_blank" rel="noopener noreferrer" class="link-bright">{personalData.linkedin.replace('https://www.linkedin.com/in/', '').replace(/\/$/, '')}</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sec-head reveal" style="margin-top:4rem;">
-          <span class="sec-numeral">02</span>
-          <h2 class="sec-title">Languages</h2>
-        </div>
-
-        <div class="reveal">
-          <table class="hair-table">
-            <tbody>
-              {personalData.languages.map((lang: { name: string; level: string }) => (
-                <tr>
-                  <th>{lang.name}</th>
-                  <td>{lang.level}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sec-head reveal" style="margin-top:4rem;">
-          <span class="sec-numeral">03</span>
-          <h2 class="sec-title">Tools</h2>
-        </div>
-
-        <div class="reveal">
-          <table class="hair-table tools-table">
-            <tbody>
-              {skillsData.map((category: { title: string; skills: { name: string }[] }) => (
-                <tr>
-                  <th>{category.title}</th>
-                  <td>{category.skills.map((s) => s.name).join(' · ')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div class="actions reveal">
-          <a href="/contact" class="btn-primary">Get in Touch</a>
-          <a href="/kristian-uremovic-cv.pdf" download="kristian-uremovic-cv.pdf" class="btn-secondary">Download CV</a>
-        </div>
-
-      </div>
-    </main>
-    <Footer />
+<Layout heading="About">
+  <div class="prose">
+    <p>
+      I am a cybersecurity researcher at Purdue CERIAS, studying compiler-level binary hardening for ARM
+      embedded systems. I have also worked on LLM mechanistic interpretability and on ML anomaly detection
+      through the Purdue Data Mine.
+    </p>
+    <p>
+      The best way to reach me is <a href={`mailto:${site.email}`}>{site.email}</a>. My{' '}
+      <a href={site.cv}>CV is here</a>.
+    </p>
   </div>
+
+  <h2 class="rule">Background</h2>
+  <dl class="facts">
+    <dt>Education</dt>
+    <dd>Purdue University, B.S. Cybersecurity, Finance minor (expected 2027)</dd>
+    <dt>Certifications</dt>
+    <dd>CompTIA Network+ and Security+. CySA+ in progress. GICSP and CCNA planned.</dd>
+    <dt>Languages</dt>
+    <dd>English and Croatian (native), Russian (conversational, still learning)</dd>
+    <dt>Outside work</dt>
+    <dd>Powerlifting, judo, soccer</dd>
+  </dl>
+
+  <h2 class="rule">Tools</h2>
+  <dl class="facts">
+    <dt>Languages</dt>
+    <dd>C, Python, Bash</dd>
+    <dt>Security</dt>
+    <dd>Wireshark, Ghidra, Shodan</dd>
+    <dt>Platforms</dt>
+    <dd>Linux, Zephyr RTOS, FreeRTOS</dd>
+    <dt>Networking</dt>
+    <dd>TCP/IP, Cisco Packet Tracer</dd>
+    <dt>Development</dt>
+    <dd>Git, GCC, GDB, Make, VS Code</dd>
+  </dl>
 </Layout>
-
-<style>
-  .page { padding-top: 7rem; padding-bottom: 6rem; min-height: 100vh; background: var(--bg); }
-
-  .lead {
-    font-size: clamp(1rem, 1.6vw, 1.15rem);
-    line-height: 1.75;
-    color: var(--text-body);
-    max-width: 56rem;
-    margin: 1.25rem 0 2.5rem;
-  }
-
-  .meta-block { margin-bottom: 3rem; }
-
-  .tools-table th { width: 22%; }
-
-  .actions {
-    margin-top: 3rem;
-    display: flex;
-    gap: 0.85rem;
-    flex-wrap: wrap;
-  }
-</style>
