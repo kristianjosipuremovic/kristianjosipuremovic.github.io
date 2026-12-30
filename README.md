@@ -4,7 +4,9 @@ My notebook: research, projects, labs and a journal. Built with Astro as plain H
 
 ## Writing something
 
-Add a markdown file to the folder it belongs in. The folder decides the section and the URL.
+`npm run write` opens the writing app. It runs only on this computer. Drafts save themselves to `~/notebook-drafts/`, outside this public repo. Publish checks that the site builds, commits the entry and pushes it.
+
+To do it by hand instead, add a markdown file to the folder it belongs in. The folder decides the section and the URL.
 
 | Folder                    | For                                     |
 | ------------------------- | --------------------------------------- |
@@ -31,6 +33,7 @@ The title is already printed on the page, so start the text with a paragraph or 
 
 ```sh
 npm install
+npm run write      # the writing app
 npm run dev        # http://localhost:4321, drafts included
 npm run build      # writes dist/
 npm run typecheck
@@ -40,7 +43,9 @@ Pushing to `main` deploys to GitHub Pages.
 
 ## Where things are
 
-- `src/site.ts`: name, links, and the list of sections
+- `src/site.ts`: name and links
+- `src/sections.ts`: the list of sections
+- `writer/`: the writing app
 - `src/pages/about.astro`: background, certifications, tools
 - `src/styles/global.css`: all of the styling
 - `astro.config.mjs`: redirects from the old site's addresses

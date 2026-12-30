@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notebook</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23123a8c' d='M0 0h32v32H0z'/><path fill='none' stroke='%23f6f7f1' stroke-width='3' d='M9 7v18M22 7 10 17l12 8'/></svg>" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <aside class="shelf">
+      <button id="new" class="solid">New entry</button>
+      <nav id="lists" aria-label="Entries"></nav>
+    </aside>
+
+    <main>
+      <div class="bar">
+        <p id="state" role="status"></p>
+        <button id="waiting" hidden></button>
+        <button id="remove"></button>
+        <button id="publish" class="solid">Publish</button>
+      </div>
+
+      <form id="entry" class="sheet" autocomplete="off">
+        <div class="fields">
+          <label>Section <select name="section"></select></label>
+          <label>Date <input name="date" type="date" /></label>
+          <label>Tags <input name="tags" size="26" placeholder="ICS, Modbus" /></label>
+          <details>
+            <summary>More</summary>
+            <label>Status <input name="status" placeholder="Active" list="statuses" /></label>
+            <datalist id="statuses"><option>Active</option></datalist>
+            <label>Link <input name="link" type="url" placeholder="https://github.com/…" /></label>
+          </details>
+        </div>
+        <textarea name="title" class="title" rows="1" placeholder="Title" aria-label="Title"></textarea>
+        <textarea name="description" class="lede" rows="1" placeholder="One-sentence summary (optional)" aria-label="Summary"></textarea>
+      </form>
+      <div id="editor" class="sheet prose"></div>
+    </main>
+
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-text"></p>
+        <label id="slug-row">Address <span class="address"><span id="slug-section"></span><input id="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" title="Lowercase letters, numbers and single dashes" /></span></label>
+        <label id="token-row">GitHub token <input id="token" type="password" autocomplete="off" /></label>
+        <menu>
+          <button value="cancel" formnovalidate>Cancel</button>
+          <button id="confirm-yes" value="yes" class="solid"></button>
+        </menu>
+      </form>
+    </dialog>
+  </body>
+</html>

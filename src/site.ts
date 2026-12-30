@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { sections, type Section } from './sections';
 
 export const site = {
   name: 'Kristian Uremovic',
@@ -10,15 +11,7 @@ export const site = {
   cv: '/kristian-uremovic-cv.pdf',
 };
 
-/** Each key is a folder in src/content/ and a URL. Order here is menu order. */
-export const sections = {
-  research: { title: 'Research', description: 'Ongoing studies and the notes that come out of them.' },
-  projects: { title: 'Projects', description: 'Things I am building.' },
-  labs: { title: 'Labs', description: 'Home lab builds and hands-on writeups.' },
-  journal: { title: 'Journal', description: 'Diary entries, books, tangents and open questions.' },
-} as const;
-
-export type Section = keyof typeof sections;
+export { sections, type Section };
 export type Entry = CollectionEntry<'entries'>;
 
 export const sectionOf = (entry: Entry) => entry.id.split('/')[0] as Section;

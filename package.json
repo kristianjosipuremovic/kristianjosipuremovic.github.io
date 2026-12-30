@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
+    "write": "node --disable-warning=ExperimentalWarning writer/server.js",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -20,11 +21,15 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@milkdown/crepe": "^7.28.1",
+    "@milkdown/kit": "^7.28.1",
     "@types/node": "^22.19.17",
     "@typescript-eslint/parser": "8.59.0",
     "eslint": "9.27.0",
     "eslint-plugin-astro": "1.7.0",
-    "typescript": "5.8.3"
+    "typescript": "5.8.3",
+    "vite": "7.3.2",
+    "yaml": "^2.9.1"
   },
   "overrides": {
     "vite": "7.3.2"
