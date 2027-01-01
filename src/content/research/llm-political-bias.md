@@ -26,3 +26,4 @@ An earlier candidate, L18/15794, first looked like a general feature for negativ
 ## Documents
 
 - [L15/14331 on Neuronpedia](https://www.neuronpedia.org/gemma-2-2b/15-gemmascope-transcoder-16k/14331): the feature itself, with examples of text that activates it
+- The code, meeting notes and full steering report are in a private GitHub repository

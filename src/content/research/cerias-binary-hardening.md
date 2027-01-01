@@ -1,6 +1,6 @@
 ---
 title: "CERIAS Binary Hardening Research"
-date: 2026-08-27
+date: 2026-08-28
 description: "Which GCC hardening flags actually protect embedded firmware? I tested them against 17 real Zephyr RTOS vulnerabilities, in research at Purdue CERIAS sponsored by Caterpillar."
 status: Ended August 2026
 tags: [Embedded Security, ARM Cortex-M3, GCC, Zephyr RTOS, Binary Hardening, CERIAS]
@@ -29,6 +29,7 @@ None of the flags I tested stopped heap overflows or use-after-free bugs. Those 
 
 ## Documents
 
+- [Evaluation of GCC Compiler-Level Hardening on ARM Cortex-M3 Zephyr RTOS (PDF, 126 pages)](/cerias-gcc-hardening-evaluation.pdf): the final report, with every test and result
 - [GCC 15.2 Hardening Flag Ontology (PDF)](https://github.com/kristianjosipuremovic/embedded-binary-hardening/blob/main/GCC_15.2_Hardening_Flag_Ontology.pdf): the map of every flag, from June 2026
-- [GCC flag simulations](https://github.com/kristianjosipuremovic/gcc_flag_simulations): C programs I wrote to understand how individual flags work
+- [GCC flag simulations](https://github.com/kristianjosipuremovic/gcc_flag_simulations): C programs I wrote to understand how three of the flags work
 - Related notes: [Stuxnet](/research/stuxnet/) and [URGENT/11](/research/urgent11/)
