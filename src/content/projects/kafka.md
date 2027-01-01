@@ -8,7 +8,7 @@ tags: [Electron, three.js, Speech Recognition, Claude, AI Security]
 
 ![Kafka, a floating robot with a white head, glowing eyes and a red and white checkered body, in a round metal corridor](/images/kafka.webp)
 
-Kafka is a robot companion I built for fun. He floats around a spaceship corridor on my side monitor, behind my windows. Say "Hey Kafka" and he can play music, set a timer, read the news or add a to-do in [City Desk](/projects/city-desk-3d/). He answers other questions through Claude.
+Kafka is a personal project I built for fun: a robot companion who lives on my desktop and answers when I talk to him. He floats around a spaceship corridor on my side monitor, behind my windows. Say "Hey Kafka" and he can play music, set a timer, read the news or add a to-do in [City Desk](/projects/city-desk-3d/). He answers other questions through Claude.
 
 ## Keeping him safe
 
