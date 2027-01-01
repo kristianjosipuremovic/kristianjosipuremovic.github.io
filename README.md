@@ -1,6 +1,8 @@
 # kristianjosipuremovic.github.io
 
-My notebook: research, projects, labs and a journal. Built with Astro as plain HTML and CSS, with no client-side JavaScript.
+The source of [my website](https://kristianjosipuremovic.github.io/): research, projects, labs and a journal. Built with Astro as plain HTML and CSS, with no client-side JavaScript.
+
+**Status:** Active.
 
 ## Writing something
 
@@ -10,7 +12,7 @@ To do it by hand instead, add a markdown file to the folder it belongs in. The f
 
 | Folder                    | For                                     |
 | ------------------------- | --------------------------------------- |
-| `src/content/research/`    | Ongoing studies and research notes      |
+| `src/content/research/`    | Studies and research notes              |
 | `src/content/projects/`    | Things being built                      |
 | `src/content/labs/`        | Home lab and CTF writeups               |
 | `src/content/journal/`     | Diary entries, books, tangents, questions |
