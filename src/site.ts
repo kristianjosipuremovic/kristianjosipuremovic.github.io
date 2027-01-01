@@ -18,7 +18,12 @@ export const sectionOf = (entry: Entry) => entry.id.split('/')[0] as Section;
 export const urlOf = (entry: Entry) => `/${entry.id}/`;
 export const day = (date: Date) => date.toISOString().slice(0, 10);
 
-/** Active work is pinned above the dated entries. Any other status is only a label. */
+/** Shown at the top of the homepage, in this order, however old they get. */
+const selected = ['research/cerias-binary-hardening', 'research/llm-political-bias', 'labs/soc-homelab'];
+export const isSelected = (entry: Entry) => selected.includes(entry.id);
+export const inSelectedOrder = (a: Entry, b: Entry) => selected.indexOf(a.id) - selected.indexOf(b.id);
+
+/** On section pages, active work is pinned above the dated entries. Any other status is only a label. */
 export const isActive = (entry: Entry) => entry.data.status === 'Active';
 
 /** Newest first. Drafts show up in `npm run dev` and never in a build. */

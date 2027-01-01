@@ -126,6 +126,7 @@ main > .hidden + .rule { margin-top: 0; }
 .prose li::marker { color: var(--soft); }
 .prose hr { display: none; }
 .prose img { max-width: 100%; height: auto; }
+.prose picture, .prose picture img { display: block; }
 .prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 2px solid var(--ink); }
 .prose code { font: 0.875em var(--mono); }
 .prose pre {

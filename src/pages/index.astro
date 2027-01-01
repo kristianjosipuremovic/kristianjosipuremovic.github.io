@@ -2,11 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import EntryList from '../components/EntryList.astro';
 import Standing from '../components/Standing.astro';
-import { getEntries, isActive } from '../site';
+import { site, getEntries, isSelected, inSelectedOrder } from '../site';
 
 const entries = await getEntries();
-const standing = entries.filter(isActive);
-const dated = entries.filter((entry) => !isActive(entry));
+const selected = entries.filter(isSelected).sort(inSelectedOrder);
+const dated = entries.filter((entry) => !isSelected(entry));
 ---
 
 <Layout>
@@ -16,10 +16,16 @@ const dated = entries.filter((entry) => !isActive(entry));
       I study cybersecurity at Purdue. In 2026 I researched binary hardening for embedded systems at CERIAS.
       This is where I write down what I am researching, building and wondering about.
     </p>
+    <p>
+      In summer 2027 I am joining C.H. Robinson in Minneapolis as a security intern, with the application
+      security and security operations teams. Right now I am preparing for that, building my own projects
+      and growing in the field. <a href={site.cv}>Here is my CV</a>.
+    </p>
   </section>
 
   <h1 class="hidden">Kristian Uremovic</h1>
-  {standing.length > 0 && <><h2 class="rule">Current work</h2><Standing entries={standing} /></>}
+  <h2 class="rule">Selected work</h2>
+  <Standing entries={selected} />
   <h2 class="rule">Latest</h2>
   <EntryList entries={dated} showSection />
 </Layout>

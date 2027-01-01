@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 664" width="340" height="664" font-family="Archivo, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#123a8c"/></marker></defs>
+<rect width="340" height="664" fill="#f6f7f1"/>
+<rect x="1" y="1" width="38" height="514" fill="#141413" stroke="#141413" stroke-width="1.5"/>
+<text transform="translate(25 258) rotate(-90)" font-size="15" font-weight="600" fill="#f6f7f1" text-anchor="middle">pfSense firewall: denies by default</text>
+<line x1="39" y1="51" x2="62" y2="51" stroke="#141413" stroke-width="2"/>
+<rect x="62" y="1" width="277" height="100" fill="#f6f7f1" stroke="#141413" stroke-width="1.5"/>
+<text x="76" y="28" font-size="16" font-weight="700" fill="#141413" text-anchor="start">Attacker</text>
+<text x="76" y="52" font-size="14" font-weight="400" fill="#141413" text-anchor="start">Kali Linux</text>
+<text x="327" y="71" font-size="12" font-weight="400" fill="#62635d" text-anchor="end">Blocked except</text>
+<text x="327" y="87" font-size="12" font-weight="400" fill="#62635d" text-anchor="end">during campaigns</text>
+<line x1="39" y1="189" x2="62" y2="189" stroke="#141413" stroke-width="2"/>
+<rect x="62" y="139" width="277" height="100" fill="#f6f7f1" stroke="#141413" stroke-width="1.5"/>
+<text x="76" y="166" font-size="16" font-weight="700" fill="#141413" text-anchor="start">Corporate</text>
+<text x="76" y="190" font-size="14" font-weight="400" fill="#141413" text-anchor="start">Domain controller</text>
+<text x="76" y="211" font-size="14" font-weight="400" fill="#141413" text-anchor="start">Workstation</text>
+<text x="327" y="209" font-size="12" font-weight="400" fill="#62635d" text-anchor="end">Can’t reach</text>
+<text x="327" y="225" font-size="12" font-weight="400" fill="#62635d" text-anchor="end">Operations</text>
+<line x1="39" y1="327" x2="62" y2="327" stroke="#141413" stroke-width="2"/>
+<rect x="62" y="277" width="277" height="100" fill="#f6f7f1" stroke="#123a8c" stroke-width="2.5"/>
+<text x="76" y="304" font-size="16" font-weight="700" fill="#123a8c" text-anchor="start">Monitoring</text>
+<text x="76" y="328" font-size="14" font-weight="400" fill="#141413" text-anchor="start">Wazuh</text>
+<text x="327" y="347" font-size="12" font-weight="400" fill="#62635d" text-anchor="end">Can reach Corporate</text>
+<text x="327" y="363" font-size="12" font-weight="400" fill="#62635d" text-anchor="end">to respond</text>
+<line x1="39" y1="465" x2="62" y2="465" stroke="#141413" stroke-width="2"/>
+<rect x="62" y="415" width="277" height="100" fill="#f6f7f1" stroke="#141413" stroke-width="1.5"/>
+<text x="76" y="442" font-size="16" font-weight="700" fill="#141413" text-anchor="start">Operations</text>
+<text x="76" y="466" font-size="14" font-weight="400" fill="#141413" text-anchor="start">OpenPLC (controller)</text>
+<text x="76" y="487" font-size="14" font-weight="400" fill="#141413" text-anchor="start">ScadaBR (display)</text>
+<text x="327" y="485" font-size="12" font-weight="400" fill="#62635d" text-anchor="end">Closed to the</text>
+<text x="327" y="501" font-size="12" font-weight="400" fill="#62635d" text-anchor="end">corporate network</text>
+<line x1="200" y1="239" x2="200" y2="275" stroke="#123a8c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<line x1="200" y1="415" x2="200" y2="379" stroke="#123a8c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="1" y="545" width="338" height="78" fill="none" stroke="#141413" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="15" y="571" font-size="16" font-weight="700" fill="#141413" text-anchor="start">Malware analysis</text>
+<text x="15" y="592" font-size="14" font-weight="400" fill="#141413" text-anchor="start">FlareVM and REMnux</text>
+<text x="15" y="611" font-size="12" font-weight="400" fill="#62635d" text-anchor="start">Not connected to anything</text>
+<line x1="1" y1="648" x2="34" y2="648" stroke="#123a8c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="44" y="653" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">Logs go to Wazuh</text>
+</svg>

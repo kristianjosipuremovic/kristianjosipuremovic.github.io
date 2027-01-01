@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" width="800" height="364" font-family="Archivo, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#123a8c"/></marker></defs>
+<rect width="800" height="364" fill="#f6f7f1"/>
+<rect x="1" y="1" width="798" height="50" fill="#141413" stroke="#141413" stroke-width="1.5"/>
+<text x="400" y="32" font-size="15" font-weight="600" fill="#f6f7f1" text-anchor="middle">pfSense firewall: everything between segments is denied unless a rule allows it</text>
+<line x1="86.0" y1="51" x2="86.0" y2="90" stroke="#141413" stroke-width="2"/>
+<rect x="1.0" y="90" width="170" height="96" fill="#f6f7f1" stroke="#141413" stroke-width="1.5"/>
+<text x="15.0" y="117" font-size="16" font-weight="700" fill="#141413" text-anchor="start">Attacker</text>
+<text x="15.0" y="141" font-size="14" font-weight="400" fill="#141413" text-anchor="start">Kali Linux</text>
+<text x="1.0" y="208" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">Blocked except</text>
+<text x="1.0" y="225" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">during campaigns</text>
+<line x1="295.3" y1="51" x2="295.3" y2="90" stroke="#141413" stroke-width="2"/>
+<rect x="210.3" y="90" width="170" height="96" fill="#f6f7f1" stroke="#141413" stroke-width="1.5"/>
+<text x="224.3" y="117" font-size="16" font-weight="700" fill="#141413" text-anchor="start">Corporate</text>
+<text x="224.3" y="141" font-size="14" font-weight="400" fill="#141413" text-anchor="start">Domain controller</text>
+<text x="224.3" y="162" font-size="14" font-weight="400" fill="#141413" text-anchor="start">Workstation</text>
+<text x="210.3" y="208" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">Can’t reach</text>
+<text x="210.3" y="225" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">Operations</text>
+<line x1="504.6" y1="51" x2="504.6" y2="90" stroke="#141413" stroke-width="2"/>
+<rect x="419.6" y="90" width="170" height="96" fill="#f6f7f1" stroke="#123a8c" stroke-width="2.5"/>
+<text x="433.6" y="117" font-size="16" font-weight="700" fill="#123a8c" text-anchor="start">Monitoring</text>
+<text x="433.6" y="141" font-size="14" font-weight="400" fill="#141413" text-anchor="start">Wazuh</text>
+<text x="419.6" y="208" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">Can reach Corporate</text>
+<text x="419.6" y="225" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">to respond</text>
+<line x1="713.9000000000001" y1="51" x2="713.9000000000001" y2="90" stroke="#141413" stroke-width="2"/>
+<rect x="628.9000000000001" y="90" width="170" height="96" fill="#f6f7f1" stroke="#141413" stroke-width="1.5"/>
+<text x="642.9000000000001" y="117" font-size="16" font-weight="700" fill="#141413" text-anchor="start">Operations</text>
+<text x="642.9000000000001" y="141" font-size="14" font-weight="400" fill="#141413" text-anchor="start">OpenPLC (controller)</text>
+<text x="642.9000000000001" y="162" font-size="14" font-weight="400" fill="#141413" text-anchor="start">ScadaBR (display)</text>
+<text x="628.9000000000001" y="208" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">Closed to the</text>
+<text x="628.9000000000001" y="225" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">corporate network</text>
+<line x1="380.3" y1="138" x2="417.6" y2="138" stroke="#123a8c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<line x1="628.9000000000001" y1="138" x2="591.6" y2="138" stroke="#123a8c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="1" y="258" width="798" height="62" fill="none" stroke="#141413" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="15" y="284" font-size="16" font-weight="700" fill="#141413" text-anchor="start">Malware analysis</text>
+<text x="15" y="306" font-size="14" font-weight="400" fill="#141413" text-anchor="start">FlareVM and REMnux</text>
+<text x="785" y="295" font-size="13" font-weight="400" fill="#62635d" text-anchor="end">Not connected to anything</text>
+<line x1="1" y1="347" x2="38" y2="347" stroke="#123a8c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="48" y="352" font-size="13" font-weight="400" fill="#62635d" text-anchor="start">Logs go to Wazuh</text>
+</svg>

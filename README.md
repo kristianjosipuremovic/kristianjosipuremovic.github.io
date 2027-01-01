@@ -23,7 +23,7 @@ title: "Modbus in Practice"   # required
 date: 2026-08-02              # required, zero-padded
 description: "One sentence."  # optional
 tags: [ICS, Modbus]           # optional
-status: Active                # optional. Active = "Current work"; other text is a label
+status: Active                # optional. Active = "Current work" on its section page; other text is a label
 link: https://github.com/...  # optional
 draft: true                   # optional, visible in dev but never published
 ---
@@ -45,7 +45,7 @@ Pushing to `main` deploys to GitHub Pages.
 
 ## Where things are
 
-- `src/site.ts`: name and links
+- `src/site.ts`: name, links and the selected work on the homepage
 - `src/sections.ts`: the list of sections
 - `writer/`: the writing app
 - `src/pages/about.astro`: background, certifications, tools
