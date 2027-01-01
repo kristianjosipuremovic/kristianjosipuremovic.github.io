@@ -13,14 +13,13 @@ const dated = entries.filter((entry) => !isActive(entry));
   <section slot="side" class="intro">
     <h2 class="rule">About</h2>
     <p>
-      I study cybersecurity at Purdue and research binary hardening for embedded systems at CERIAS.
+      I study cybersecurity at Purdue. In 2026 I researched binary hardening for embedded systems at CERIAS.
       This is where I write down what I am researching, building and wondering about.
     </p>
   </section>
 
   <h1 class="hidden">Kristian Uremovic</h1>
-  <h2 class="rule">Current work</h2>
-  <Standing entries={standing} />
+  {standing.length > 0 && <><h2 class="rule">Current work</h2><Standing entries={standing} /></>}
   <h2 class="rule">Latest</h2>
   <EntryList entries={dated} showSection />
 </Layout>
